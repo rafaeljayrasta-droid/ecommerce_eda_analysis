@@ -1,62 +1,62 @@
 # Exploratory Data Analysis: E-commerce Sales Dataset
 
-## Deskripsi Project
-Project ini merupakan analisis eksploratif (Exploratory Data Analysis) terhadap dataset transaksi e-commerce (`ecommerce.csv`). Tujuannya adalah menjawab pertanyaan-pertanyaan bisnis seputar performa penjualan — mulai dari negara dan produk dengan performa terbaik, tren penjualan dari waktu ke waktu, hingga pola jam transaksi paling ramai — menggunakan teknik data manipulation dengan pandas dan visualisasi dengan matplotlib/seaborn.
+## Project Description
+This project is an Exploratory Data Analysis (EDA) of an e-commerce transaction dataset (`ecommerce.csv`). The goal is to answer business questions about sales performance — from the best-performing countries and products, to sales trends over time, to the busiest transaction hours — using data manipulation techniques with pandas and visualization with matplotlib/seaborn.
 
-## Latar Belakang
-Sebagai seorang data analyst, saya diminta menganalisis data transaksi e-commerce untuk menggali insight yang dapat membantu pengambilan keputusan bisnis, seperti negara mana yang menjadi kontributor revenue utama, produk apa yang paling laris, serta kapan waktu transaksi paling ramai terjadi.
+## Background
+As a data analyst, I was asked to analyze e-commerce transaction data to uncover insights that could support business decision-making, such as which country is the main revenue contributor, which products sell the most, and when transactions peak during the day.
 
 ## Dataset
-- **Sumber:** `ecommerce.csv`
-- **Kolom utama:** `InvoiceNo`, `StockCode`, `Description`, `Quantity`, `InvoiceDate`, `UnitPrice`, `CustomerID`, `Country`
+- **Source:** `ecommerce.csv`
+- **Main columns:** `InvoiceNo`, `StockCode`, `Description`, `Quantity`, `InvoiceDate`, `UnitPrice`, `CustomerID`, `Country`
 
 ## Feature Engineering
-Beberapa kolom baru dibuat untuk mendukung analisis:
+Several new columns were created to support the analysis:
 
-| Kolom | Asal | Alasan |
+| Column | Derived From | Reason |
 |---|---|---|
-| `Revenue` | `Quantity × UnitPrice` | `Quantity` dan `UnitPrice` sendiri-sendiri belum cukup menjelaskan total pendapatan aktual per transaksi |
-| `Tahun`, `Bulan`, `Hari` | `InvoiceDate` | Memecah tanggal+waktu lengkap menjadi komponen terpisah agar bisa di-groupby untuk melihat tren dari waktu ke waktu |
-| `Periode` (YYYY-MM) | `Tahun` + `Bulan` | Menggabungkan tahun dan bulan jadi satu kolom agar data bisa di-groupby dan diurutkan secara kronologis per bulan dalam satu langkah |
-| `jam` | `InvoiceDate` | Mengetahui pada jam berapa transaksi paling banyak terjadi dalam sehari |
+| `Revenue` | `Quantity × UnitPrice` | `Quantity` and `UnitPrice` alone don't fully explain the actual total revenue per transaction |
+| `Year`, `Month`, `Day` | `InvoiceDate` | Splitting the full date/time into separate components so the data can be grouped to observe trends over time |
+| `Period` (YYYY-MM) | `Year` + `Month` | Combining year and month into a single column so the data can be grouped and sorted chronologically by month in one step |
+| `Hour` | `InvoiceDate` | Identifying at which hour transactions occur most frequently during the day |
 
-## Pertanyaan Analisa & Insight
+## Analysis Questions & Insights
 
-**1. 10 negara dengan revenue tertinggi?**
+**1. Top 10 countries by revenue?**
 
-![Top 10 Negara dengan Revenue Tertinggi](images/top10_negara.png)
+![Top 10 Countries by Revenue](images/top10_negara.png)
 
-`United Kingdom` mendominasi revenue secara signifikan dengan total 93.011,36 — sekitar 25,7 kali lipat lebih tinggi dari negara di ranking kedua, `Netherlands` (3.622,33). Bahkan gabungan revenue 9 negara lainnya masih jauh di bawah revenue UK sendiri, menunjukkan bisnis sangat bergantung pada pasar UK sebagai kontributor utama.
+`United Kingdom` dominates revenue significantly, with a total of 93,011.36 — about 25.7 times higher than the second-ranked country, `Netherlands` (3,622.33). Even the combined revenue of the other 9 countries remains far below the UK's revenue alone, showing that the business relies heavily on the UK market as its primary contributor.
 
-**2. Top 10 produk paling banyak terjual?**
+**2. Top 10 best-selling products?**
 
-![Top 10 Produk Terjual](images/Top10_Produk.png)
+![Top 10 Best-Selling Products](images/Top10_Produk.png)
 
-`WHITE HANGING HEART T-LIGHT HOLDER` (1.291 unit) dan `CREAM HEART CARD HOLDER` (1.032 unit) menjadi dua produk terlaris, jauh di atas produk lainnya yang berada di kisaran 550–820 unit. Kesenjangan ini menunjukkan penjualan terkonsentrasi di sedikit produk andalan, sehingga stok untuk 2 produk teratas perlu diprioritaskan, sementara produk di ranking bawah bisa didorong lewat campaign tambahan.
+`WHITE HANGING HEART T-LIGHT HOLDER` (1,291 units) and `CREAM HEART CARD HOLDER` (1,032 units) are the two best-selling products, far ahead of the others, which range between 550–820 units. This gap shows that sales are concentrated in a small number of flagship products, so stock for the top 2 products should be prioritized, while lower-ranked products could be boosted through additional campaigns.
 
-**3. Tren penjualan setiap tahun?**
+**3. Sales trend over time?**
 
-![Tren Penjualan Bulanan](images/Tren_Penjualan_Bulanan.png)
+![Monthly Sales Trend](images/Tren_Penjualan_Bulanan.png)
 
-Penjualan tertinggi terjadi di November 2011 (~18.000), dengan tren kenaikan mulai terlihat sejak Agustus 2011. Titik terendah di Desember 2011 (~5.500) bukan penurunan sesungguhnya — data Desember 2011 hanya tersedia sampai tanggal 9, sehingga revenue-nya otomatis lebih rendah karena periode data belum lengkap sebulan penuh.
+Sales peaked in November 2011 (~18,000), with an upward trend visible from August 2011 onward. The lowest point in December 2011 (~5,500) isn't a genuine decline — December 2011 data is only available up to the 9th, so revenue is automatically lower since the period doesn't cover a full month.
 
-**4. Revenue 10 negara teratas per bulan?**
+**4. Revenue of the top 10 countries by month?**
 
-![Revenue 10 Negara Teratas per Bulan](images/Revenue10_Negara_Teratas_perBulan.png)
+![Revenue of Top 10 Countries per Month](images/Revenue10_Negara_Teratas_perBulan.png)
 
-Revenue `United Kingdom` jauh mendominasi dibanding 9 negara lainnya di sepanjang periode, bahkan di titik terendahnya (~4.700) tetap jauh di atas gabungan negara lain yang seluruhnya berada di kisaran 0–1.000. Tren UK naik dari pertengahan 2011 dengan puncak di November 2011 (>16.000).
+`United Kingdom`'s revenue dominates far above the other 9 countries throughout the period — even at its lowest point (~4,700), it still remains well above the combined total of the other countries, which all stay within the 0–1,000 range. The UK trend rises from mid-2011, peaking in November 2011 (>16,000).
 
-**5. Di jam berapa transaksi paling ramai?**
+**5. What hour has the busiest transactions?**
 
-![Jumlah Transaksi per Jam](images/Jumlah_Transaksi_perjam.png)
+![Number of Transactions per Hour](images/Jumlah_Transaksi_perjam.png)
 
-Transaksi mulai muncul sejak jam 07.00, meningkat tajam menuju puncaknya di jam 12.00, lalu berangsur menurun hingga hampir tidak ada transaksi di jam 20.00. Aktivitas belanja pelanggan terkonsentrasi di jam siang (sekitar 11.00–15.00), kemungkinan bertepatan dengan waktu istirahat/makan siang.
+Transactions start appearing from 7:00 AM, rising sharply toward a peak at 12:00 PM, then gradually declining until almost no transactions occur by 8:00 PM. Customer shopping activity is concentrated around midday (roughly 11:00 AM–3:00 PM), likely coinciding with lunch/break time.
 
-## Analisa Multivariate: Correlation Heatmap
+## Multivariate Analysis: Correlation Heatmap
 
 ![Correlation Heatmap](images/Correlation_Heatmap.png)
 
-Korelasi antar kolom numerikal (`Quantity`, `UnitPrice`, `Revenue`) menunjukkan `Quantity` dan `Revenue` memiliki korelasi paling kuat (0,79), sedangkan `UnitPrice` terhadap `Revenue` cenderung lemah (0,09) dan `UnitPrice` terhadap `Quantity` hampir tidak berkorelasi (-0,08). Ini menunjukkan bahwa revenue lebih banyak didorong oleh jumlah barang yang terjual (quantity) dibandingkan harga satuannya — strategi menaikkan harga saja tanpa menjaga volume penjualan kemungkinan tidak berdampak besar terhadap revenue.
+The correlation between numerical columns (`Quantity`, `UnitPrice`, `Revenue`) shows that `Quantity` and `Revenue` have the strongest correlation (0.79), while `UnitPrice` to `Revenue` is relatively weak (0.09), and `UnitPrice` to `Quantity` is almost uncorrelated (-0.08). This indicates that revenue is driven more by the volume of items sold (quantity) than by unit price — a strategy of raising prices alone, without maintaining sales volume, is unlikely to have a major impact on revenue.
 
 ## Tools & Libraries
 - Python
@@ -65,9 +65,9 @@ Korelasi antar kolom numerikal (`Quantity`, `UnitPrice`, `Revenue`) menunjukkan 
 - seaborn
 - Jupyter Notebook
 
-## Struktur File
+## File Structure
 ```
-├── Assigment day 20 Advance Exploratory.ipynb
+├── ecommerce_eda_analysis.ipynb
 ├── README.md
 ├── ecommerce.csv
 └── images/
