@@ -1,7 +1,7 @@
 # Exploratory Data Analysis: E-commerce Sales Dataset
 
 ## Project Description
-This project is an Exploratory Data Analysis (EDA) of an e-commerce transaction dataset (`ecommerce.csv`). The goal is to answer business questions about sales performance — from the best-performing countries and products, to sales trends over time, to the busiest transaction hours — using data manipulation techniques with pandas and visualization with matplotlib/seaborn.
+This project is an Exploratory Data Analysis (EDA) of an e-commerce transaction dataset (`ecommerce.csv`). The goal is to answer business questions about sales performance — from the best-performing countries and products, to sales trends over time, to the busiest transaction hours using data manipulation techniques with pandas and visualization with matplotlib/seaborn.
 
 ## Background
 As a data analyst, I was asked to analyze e-commerce transaction data to uncover insights that could support business decision-making, such as which country is the main revenue contributor, which products sell the most, and when transactions peak during the day.
@@ -26,13 +26,13 @@ Several new columns were created to support the analysis:
 
 ![Top 10 Countries by Revenue](images/top10_negara.png)
 
-`United Kingdom` dominates revenue significantly, with a total of 93,011.36 — about 25.7 times higher than the second-ranked country, `Netherlands` (3,622.33). Even the combined revenue of the other 9 countries remains far below the UK's revenue alone, showing that the business relies heavily on the UK market as its primary contributor.
+`United Kingdom` dominates revenue significantly, with a total of 93,011.36 about 25.7 times higher than the second-ranked country, `Netherlands` (3,622.33). Even the combined revenue of the other 9 countries remains far below the UK's revenue alone, showing that the business relies heavily on the UK market as its primary contributor.
 
 **2. Top 10 best-selling products?**
 
 ![Top 10 Best-Selling Products](images/Top10_Produk.png)
 
-`WHITE HANGING HEART T-LIGHT HOLDER` (1,291 units) and `CREAM HEART CARD HOLDER` (1,032 units) are the two best-selling products, far ahead of the others, which range between 550–820 units. This gap shows that sales are concentrated in a small number of flagship products, so stock for the top 2 products should be prioritized, while lower-ranked products could be boosted through additional campaigns.
+`WHITE HANGING HEART T-LIGHT HOLDER` (1,291 units) and `CREAM HEART CARD HOLDER` (1,032 units) are the two best-selling products, far ahead of the others, which range between 550–820 units. This gap shows that sales are concentrated in a small number of flagship products, so stock for the top 2 products should be prioritized, while lower ranked products could be boosted through additional campaigns.
 
 **3. Sales trend over time?**
 
